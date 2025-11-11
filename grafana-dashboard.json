@@ -1,0 +1,344 @@
+{
+  "title": "台股 AI 供應鏈監控儀表板",
+    "tags": ["台股", "AI供應鏈", "股票監控"],
+    "timezone": "Asia/Taipei",
+    "schemaVersion": 38,
+    "version": 1,
+    "refresh": "30s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "AI 供應鏈公司當日收盤價",
+        "type": "timeseries",
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 0
+        },
+        "targets": [
+          {
+            "expr": "stock_price{stock_code=\"2330\"}",
+            "legendFormat": "台積電 (2330)",
+            "refId": "A"
+          },
+          {
+            "expr": "stock_price{stock_code=\"2454\"}",
+            "legendFormat": "聯發科 (2454)",
+            "refId": "B"
+          },
+          {
+            "expr": "stock_price{stock_code=\"2308\"}",
+            "legendFormat": "台達電 (2308)",
+            "refId": "C"
+          },
+          {
+            "expr": "stock_price{stock_code=\"2382\"}",
+            "legendFormat": "廣達 (2382)",
+            "refId": "D"
+          },
+          {
+            "expr": "stock_price{stock_code=\"3231\"}",
+            "legendFormat": "緯創 (3231)",
+            "refId": "E"
+          },
+          {
+            "expr": "stock_price{stock_code=\"2357\"}",
+            "legendFormat": "華碩 (2357)",
+            "refId": "F"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "價格 (TWD)",
+              "axisPlacement": "auto",
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "lineInterpolation": "linear",
+              "lineWidth": 2,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": false
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "currencyTWD"
+          }
+        },
+        "options": {
+          "tooltip": {
+            "mode": "multi"
+          },
+          "legend": {
+            "displayMode": "table",
+            "placement": "bottom"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "title": "AI 供應鏈公司當日交易量",
+        "type": "timeseries",
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 0
+        },
+        "targets": [
+          {
+            "expr": "stock_volume{stock_code=\"2330\"}",
+            "legendFormat": "台積電 (2330)",
+            "refId": "A"
+          },
+          {
+            "expr": "stock_volume{stock_code=\"2454\"}",
+            "legendFormat": "聯發科 (2454)",
+            "refId": "B"
+          },
+          {
+            "expr": "stock_volume{stock_code=\"2308\"}",
+            "legendFormat": "台達電 (2308)",
+            "refId": "C"
+          },
+          {
+            "expr": "stock_volume{stock_code=\"2382\"}",
+            "legendFormat": "廣達 (2382)",
+            "refId": "D"
+          },
+          {
+            "expr": "stock_volume{stock_code=\"3231\"}",
+            "legendFormat": "緯創 (3231)",
+            "refId": "E"
+          },
+          {
+            "expr": "stock_volume{stock_code=\"2357\"}",
+            "legendFormat": "華碩 (2357)",
+            "refId": "F"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisLabel": "交易量",
+              "axisPlacement": "auto",
+              "drawStyle": "bars",
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "blue",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "short"
+          }
+        },
+        "options": {
+          "tooltip": {
+            "mode": "multi"
+          },
+          "legend": {
+            "displayMode": "table",
+            "placement": "bottom"
+          }
+        }
+      },
+      {
+        "id": 3,
+        "title": "AI 供應鏈關係網路",
+        "type": "text",
+        "gridPos": {
+          "h": 12,
+          "w": 24,
+          "x": 0,
+          "y": 8
+        },
+        "options": {
+          "content": "<div style=\"text-align: center;\"><img src=\"http://network-graph:5000/api/network/graph.png\" alt=\"AI 供應鏈關係網路圖\" style=\"max-width: 100%; height: auto;\" onerror=\"this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'400\\' height=\\'300\\'%3E%3Ctext x=\\'50%25\\' y=\\'50%25\\' text-anchor=\\'middle\\'%3E載入中...%3C/text%3E%3C/svg%3E';\"></div>",
+          "mode": "html"
+        },
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        }
+      },
+      {
+        "id": 6,
+        "title": "供應鏈關係表",
+        "type": "table",
+        "gridPos": {
+          "h": 10,
+          "w": 12,
+          "x": 12,
+          "y": 8
+        },
+        "targets": [
+          {
+            "expr": "ai_supply_chain_edge",
+            "format": "table",
+            "instant": true,
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "auto",
+              "displayMode": "auto"
+            },
+            "mappings": []
+          }
+        },
+        "options": {
+          "showHeader": true
+        }
+      },
+      {
+        "id": 4,
+        "title": "當日收盤價總覽表",
+        "type": "table",
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 18
+        },
+        "targets": [
+          {
+            "expr": "stock_price",
+            "format": "table",
+            "instant": true,
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "auto",
+              "displayMode": "auto"
+            },
+            "mappings": []
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "價格"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "currencyTWD"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "交易量"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "short"
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "showHeader": true
+        }
+      },
+      {
+        "id": 5,
+        "title": "當日交易量總覽表",
+        "type": "table",
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 18
+        },
+        "targets": [
+          {
+            "expr": "stock_volume",
+            "format": "table",
+            "instant": true,
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "auto",
+              "displayMode": "auto"
+            },
+            "mappings": []
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "交易量"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "short"
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "showHeader": true
+        }
+      }
+    ],
+    "time": {
+      "from": "now-1d",
+      "to": "now"
+    },
+    "timepicker": {},
+    "templating": {
+      "list": []
+    },
+    "annotations": {
+      "list": []
+    }
+}
+

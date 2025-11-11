@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY data_collector.py .
+
+# 安裝 cron 用於定期執行
+RUN apt-get update && apt-get install -y cron && rm -rf /var/lib/apt/lists/*
+
+# 建立 cron 任務
+RUN echo "*/1 * * * * /usr/local/bin/python /app/data_collector.py >> /var/log/collector.log 2>&1" > /etc/cron.d/stock-collector
+RUN chmod 0644 /etc/cron.d/stock-collector
+RUN crontab /etc/cron.d/stock-collector
+
+CMD ["cron", "-f"]
+
