@@ -29,6 +29,5 @@ Thumbs.db
 
 # Test files
 test.png
-*.png
-!grafana-dashboard.json
+/tmp/*.png
 
