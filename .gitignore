@@ -27,3 +27,8 @@ Thumbs.db
 *.db
 *.sqlite
 
+# Test files
+test.png
+*.png
+!grafana-dashboard.json
+
