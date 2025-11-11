@@ -120,7 +120,11 @@ def generate_graph_image():
 def get_graph_image():
     """返回網路圖圖片"""
     img_buffer = generate_graph_image()
-    return send_file(img_buffer, mimetype='image/png')
+    response = send_file(img_buffer, mimetype='image/png')
+    # 添加 CORS 標頭，允許從任何來源訪問
+    response.headers['Access-Control-Allow-Origin'] = '*'
+    response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    return response
 
 @app.route('/api/network/data', methods=['GET'])
 def get_network_data():
